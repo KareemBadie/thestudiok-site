@@ -1,0 +1,1480 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>thestudio-K - Architecture & Interior Design</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            background: #1a1a1a;
+            color: #e0e0e0;
+        }
+
+        section {
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        section::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80%;
+            height: 80%;
+            background: radial-gradient(circle, rgba(40, 40, 40, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .logo-top {
+            position: fixed;
+            top: 20px;
+            left: 30px;
+            width: 50px;
+            height: 50px;
+            z-index: 100;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .logo-top:hover {
+            transform: scale(1.05);
+        }
+
+        .logo-top img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            filter: invert(1);
+        }
+
+        nav {
+            position: fixed;
+            top: 30px;
+            right: 30px;
+            display: flex;
+            gap: 40px;
+            z-index: 100;
+        }
+
+        nav a {
+            color: #999;
+            text-decoration: none;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            transition: color 0.3s;
+            cursor: pointer;
+        }
+
+        nav a:hover,
+        nav a.active {
+            color: #fff;
+        }
+
+        .social-icons {
+            position: fixed;
+            left: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+            z-index: 100;
+        }
+
+        .social-icons a {
+            display: block;
+            width: 20px;
+            height: 20px;
+            transition: opacity 0.3s;
+            opacity: 0.4;
+            color: #fff;
+        }
+
+        .social-icons a:hover {
+            opacity: 1;
+        }
+
+        .social-icons a svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        .vertical-label {
+            position: fixed;
+            right: 30px;
+            bottom: 30px;
+            font-size: 10px;
+            letter-spacing: 3px;
+            color: #444;
+            text-transform: uppercase;
+            z-index: 100;
+        }
+
+        /* HOME SECTION */
+        #home {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .video-background {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            opacity: 0.15;
+        }
+
+        .video-background video {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            min-width: 100%;
+            min-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: cover;
+        }
+
+        .hero-content {
+            text-align: center;
+            width: 100%;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero-logo {
+            width: 450px;
+            height: 450px;
+            margin: 0 auto 50px;
+            filter: invert(1);
+        }
+
+        .hero-logo img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+        }
+
+        .hero-description {
+            font-size: 13px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #999;
+            font-weight: 300;
+        }
+
+        /* PROJECTS SECTION */
+        #projects {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 30px;
+        }
+
+        .project-container {
+            width: 100%;
+            max-width: 1400px;
+            position: relative;
+        }
+
+        .project-slider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            position: relative;
+            height: 500px;
+        }
+
+        .project-preview {
+            width: 320px;
+            height: 420px;
+            background: #0f0f0f;
+            border-radius: 4px;
+            overflow: hidden;
+            filter: blur(4px) brightness(0.3) opacity(0.5);
+            transition: all 0.5s;
+            position: absolute;
+            z-index: 1;
+        }
+
+        .project-preview:first-child {
+            left: 50px;
+        }
+
+        .project-preview:last-child {
+            right: 50px;
+        }
+
+        .project-preview img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+        }
+
+        .project-main {
+            width: 600px;
+            height: 450px;
+            background: #0f0f0f;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+            position: relative;
+            z-index: 2;
+            cursor: pointer;
+            transition: transform 0.3s;
+        }
+
+        .project-main:hover {
+            transform: scale(1.02);
+        }
+
+        .project-main img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%);
+            transition: filter 0.3s;
+        }
+
+        .project-main:hover img {
+            filter: grayscale(70%);
+        }
+
+        .project-info {
+            text-align: center;
+            margin-top: 5px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .project-title {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 3px;
+            color: #fff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .project-description {
+            font-size: 12px;
+            line-height: 1.6;
+            color: #999;
+            max-width: 650px;
+            margin: 0 auto 15px;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.8);
+        }
+
+        .view-button {
+            display: inline-block;
+            padding: 12px 35px;
+            background: transparent;
+            border: 1px solid #555;
+            color: #fff;
+            text-decoration: none;
+            font-size: 10px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            transition: all 0.3s;
+            cursor: pointer;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.5);
+        }
+
+        .view-button:hover {
+            background: #fff;
+            color: #1a1a1a;
+            border-color: #fff;
+            box-shadow: 0 6px 25px rgba(255, 255, 255, 0.2);
+        }
+
+        .nav-arrows {
+            position: absolute;
+            left: 0;
+            right: 0;
+            top: 40%;
+            transform: translateY(-50%);
+            display: flex;
+            justify-content: space-between;
+            padding: 0 120px;
+            pointer-events: none;
+            z-index: 3;
+        }
+
+        .nav-arrow {
+            font-size: 60px;
+            color: #555;
+            cursor: pointer;
+            transition: all 0.3s;
+            user-select: none;
+            line-height: 1;
+            pointer-events: all;
+            text-shadow: 0 2px 10px rgba(0, 0, 0, 0.5);
+        }
+
+        .nav-arrow:hover {
+            color: #fff;
+            transform: scale(1.1);
+        }
+
+        .project-counter {
+            position: absolute;
+            top: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 11px;
+            letter-spacing: 2px;
+            color: #666;
+        }
+
+        /* CATEGORY SELECTION */
+        .category-selection {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            max-width: 1000px;
+        }
+
+        .category-title {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 60px;
+        }
+
+        .category-buttons {
+            display: flex;
+            gap: 60px;
+        }
+
+        .category-btn {
+            position: relative;
+            width: 350px;
+            height: 450px;
+            background: #0f0f0f;
+            border: 1px solid #333;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .category-btn:hover {
+            border-color: #555;
+            transform: scale(1.02);
+        }
+
+        .category-btn img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(100%) brightness(0.5);
+            transition: all 0.4s;
+        }
+
+        .category-btn:hover img {
+            filter: grayscale(70%) brightness(0.7);
+        }
+
+        .category-btn-label {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            text-align: center;
+        }
+
+        .category-btn-label h3 {
+            font-size: 42px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            color: #fff;
+            text-transform: uppercase;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        /* PROJECT VIEWER (hidden by default) */
+        .project-viewer {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            width: 100vw;
+            height: 100vh;
+            background: #1a1a1a;
+            z-index: 9999;
+            padding-top: 130px;
+            overflow-y: auto;
+            box-sizing: border-box;
+        }
+
+        .project-viewer.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .category-selection.hidden {
+            display: none;
+        }
+
+        .back-button {
+            position: fixed;
+            top: 140px;
+            left: 100px;
+            font-size: 13px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #fff;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: none;
+            align-items: center;
+            gap: 10px;
+            padding: 12px 25px;
+            border: 1px solid #555;
+            background: rgba(0, 0, 0, 0.5);
+            z-index: 10000;
+        }
+
+        .project-viewer.active ~ .back-button,
+        .project-viewer.active .back-button {
+            display: flex;
+        }
+
+        .back-button:hover {
+            background: #fff;
+            color: #1a1a1a;
+            border-color: #fff;
+        }
+
+        .back-button span {
+            font-size: 20px;
+        }
+
+        .category-nav {
+            position: fixed !important;
+            top: 80px !important;
+            left: 50% !important;
+            transform: translateX(-50%) !important;
+            display: flex;
+            gap: 60px;
+            z-index: 10001 !important;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.3s;
+            background: transparent;
+            padding: 15px 40px;
+        }
+
+        .category-nav.visible {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .category-nav-item {
+            font-size: 32px;
+            font-weight: 900;
+            letter-spacing: 6px;
+            text-transform: uppercase;
+            color: rgba(255, 255, 255, 0.3);
+            cursor: pointer;
+            transition: all 0.3s;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.8);
+        }
+
+        .category-nav-item:hover {
+            color: rgba(255, 255, 255, 0.6);
+        }
+
+        .category-nav-item.active {
+            color: #fff;
+        }
+
+        .current-category {
+            display: none;
+        }
+
+        /* VIDEO CONTAINER FOR ANIMATION */
+        .video-container {
+            width: 100%;
+            max-width: 900px;
+            margin: 0 auto;
+            aspect-ratio: 16/9;
+            background: #0f0f0f;
+            border-radius: 4px;
+            overflow: hidden;
+            box-shadow: 0 30px 80px rgba(0, 0, 0, 0.8);
+        }
+
+        .video-container iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+
+        .project-main.video-mode {
+            width: 900px;
+            height: auto;
+            aspect-ratio: 16/9;
+        }
+
+        /* PROJECT GALLERY GRID */
+        .project-gallery {
+            width: 100%;
+            max-width: 1200px;
+            margin: 30px auto 60px;
+            padding: 0 40px;
+        }
+
+        .gallery-title {
+            font-size: 14px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 25px;
+            text-align: center;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 20px;
+        }
+
+        .gallery-item {
+            aspect-ratio: 4/3;
+            background: #0f0f0f;
+            border-radius: 4px;
+            overflow: hidden;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover {
+            transform: scale(1.03);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            filter: grayscale(50%) brightness(0.7);
+            transition: all 0.3s;
+        }
+
+        .gallery-item:hover img {
+            filter: grayscale(0%) brightness(1);
+        }
+
+        .gallery-item-label {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 15px;
+            background: linear-gradient(transparent, rgba(0,0,0,0.8));
+            font-size: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #fff;
+            opacity: 0;
+            transition: opacity 0.3s;
+        }
+
+        .gallery-item:hover .gallery-item-label {
+            opacity: 1;
+        }
+
+        .gallery-item.video-item::before {
+            content: '▶';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            font-size: 40px;
+            color: rgba(255,255,255,0.8);
+            z-index: 2;
+            pointer-events: none;
+        }
+
+        .project-main iframe {
+            width: 100%;
+            height: 100%;
+            border: none;
+            border-radius: 4px;
+        }
+
+        @media (max-width: 968px) {
+            .category-buttons {
+                flex-direction: column;
+                gap: 30px;
+            }
+
+            .category-btn {
+                width: 280px;
+                height: 350px;
+            }
+
+            .category-btn-label h3 {
+                font-size: 28px;
+            }
+
+            .back-button {
+                left: 20px;
+                top: 80px;
+                font-size: 11px;
+                padding: 10px 18px;
+            }
+
+            .category-nav {
+                top: 20px !important;
+                gap: 20px;
+                padding: 12px 25px;
+            }
+
+            .category-nav-item {
+                font-size: 16px;
+                letter-spacing: 2px;
+            }
+
+            .video-container,
+            .project-main.video-mode {
+                width: 100%;
+                max-width: 100%;
+            }
+        }
+
+        /* LIGHTBOX */
+        .lightbox {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.95);
+            z-index: 10002;
+            align-items: center;
+            justify-content: center;
+            padding: 60px;
+            animation: fadeIn 0.3s;
+        }
+
+        .lightbox.active {
+            display: flex;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .lightbox-content {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            height: 100%;
+        }
+
+        .lightbox-content img {
+            max-width: 100%;
+            max-height: 100%;
+            width: auto;
+            height: auto;
+            object-fit: contain;
+            box-shadow: 0 30px 120px rgba(0, 0, 0, 0.9);
+            border-radius: 4px;
+        }
+
+        .lightbox-close {
+            position: fixed;
+            top: 20px;
+            right: 30px;
+            font-size: 40px;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s;
+            z-index: 10003;
+        }
+
+        .lightbox-close:hover {
+            color: #999;
+        }
+
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 80px;
+            color: #fff;
+            cursor: pointer;
+            transition: color 0.3s, transform 0.3s;
+            z-index: 10003;
+            user-select: none;
+            padding: 20px;
+        }
+
+        .lightbox-nav:hover {
+            color: #999;
+            transform: translateY(-50%) scale(1.2);
+        }
+
+        .lightbox-prev {
+            left: 30px;
+        }
+
+        .lightbox-next {
+            right: 30px;
+        }
+
+        /* CONTACT SECTION */
+        #contact {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 100px 30px 100px 80px;
+        }
+
+        .contact-container {
+            max-width: 1200px;
+            width: 100%;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        .contact-info {
+            padding-right: 40px;
+            padding-left: 20px;
+        }
+
+        .contact-title {
+            font-size: 48px;
+            font-weight: 900;
+            letter-spacing: 2px;
+            color: #fff;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+
+        .contact-description {
+            font-size: 13px;
+            line-height: 1.9;
+            color: #999;
+            margin-bottom: 50px;
+        }
+
+        .info-section {
+            margin-bottom: 40px;
+        }
+
+        .info-label {
+            font-size: 11px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 12px;
+        }
+
+        .info-value {
+            font-size: 14px;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+
+        .contact-form-wrapper {
+            background: rgba(30, 30, 30, 0.6);
+            border: 1px solid #222;
+            border-radius: 4px;
+            padding: 50px 40px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+        }
+
+        .form-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            color: #fff;
+            margin-bottom: 35px;
+            text-transform: uppercase;
+        }
+
+        .form-group {
+            margin-bottom: 25px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #888;
+            margin-bottom: 10px;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            background: rgba(20, 20, 20, 0.8);
+            border: 1px solid #333;
+            border-radius: 2px;
+            padding: 14px 16px;
+            color: #e0e0e0;
+            font-size: 13px;
+            font-family: 'Arial', sans-serif;
+            transition: all 0.3s;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #555;
+            background: rgba(30, 30, 30, 0.9);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        .submit-button {
+            width: 100%;
+            padding: 16px;
+            background: transparent;
+            border: 1px solid #444;
+            color: #fff;
+            font-size: 11px;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 10px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.6);
+        }
+
+        .submit-button:hover {
+            background: #fff;
+            color: #1a1a1a;
+            border-color: #fff;
+        }
+
+        @media (max-width: 968px) {
+            .hero-logo {
+                width: 280px;
+                height: 280px;
+            }
+
+            .project-preview {
+                display: none;
+            }
+
+            .project-main {
+                width: 90%;
+                max-width: 500px;
+            }
+
+            .nav-arrows {
+                padding: 0 20px;
+            }
+
+            .nav-arrow {
+                font-size: 45px;
+            }
+
+            .project-title {
+                font-size: 36px;
+            }
+
+            .contact-container {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+
+            .contact-info {
+                padding-right: 0;
+            }
+
+            .contact-title {
+                font-size: 36px;
+            }
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+                top: 15px;
+                right: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Category Navigation (Fixed at top) -->
+    <div class="category-nav" id="categoryNav">
+        <div class="category-nav-item" id="navInterior" onclick="selectCategory('interior')">Interior</div>
+        <div class="category-nav-item" id="navExterior" onclick="selectCategory('exterior')">Exterior</div>
+        <div class="category-nav-item" id="navAnimation" onclick="selectCategory('animation')">Animation</div>
+    </div>
+
+    <a href="#home" class="logo-top">
+        <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/logo.png" alt="thestudio-K">
+    </a>
+
+    <nav>
+        <a href="#home" class="nav-link">HOME</a>
+        <a href="#projects" class="nav-link">PROJECTS</a>
+        <a href="#contact" class="nav-link">CONTACT</a>
+    </nav>
+
+    <div class="social-icons">
+        <a href="https://www.instagram.com/thestudio_k/" target="_blank" title="Instagram">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2.163c3.204 0 3.584.012 4.85.07 3.252.148 4.771 1.691 4.919 4.919.058 1.265.069 1.645.069 4.849 0 3.205-.012 3.584-.069 4.849-.149 3.225-1.664 4.771-4.919 4.919-1.266.058-1.644.07-4.85.07-3.204 0-3.584-.012-4.849-.07-3.26-.149-4.771-1.699-4.919-4.92-.058-1.265-.07-1.644-.07-4.849 0-3.204.013-3.583.07-4.849.149-3.227 1.664-4.771 4.919-4.919 1.266-.057 1.645-.069 4.849-.069zm0-2.163c-3.259 0-3.667.014-4.947.072-4.358.2-6.78 2.618-6.98 6.98-.059 1.281-.073 1.689-.073 4.948 0 3.259.014 3.668.072 4.948.2 4.358 2.618 6.78 6.98 6.98 1.281.058 1.689.072 4.948.072 3.259 0 3.668-.014 4.948-.072 4.354-.2 6.782-2.618 6.979-6.98.059-1.28.073-1.689.073-4.948 0-3.259-.014-3.667-.072-4.947-.196-4.354-2.617-6.78-6.979-6.98-1.281-.059-1.69-.073-4.949-.073zm0 5.838c-3.403 0-6.162 2.759-6.162 6.162s2.759 6.163 6.162 6.163 6.162-2.759 6.162-6.163c0-3.403-2.759-6.162-6.162-6.162zm0 10.162c-2.209 0-4-1.79-4-4 0-2.209 1.791-4 4-4s4 1.791 4 4c0 2.21-1.791 4-4 4zm6.406-11.845c-.796 0-1.441.645-1.441 1.44s.645 1.44 1.441 1.44c.795 0 1.439-.645 1.439-1.44s-.644-1.44-1.439-1.44z"/></svg>
+        </a>
+        <a href="https://www.linkedin.com/company/thestudio-k/" target="_blank" title="LinkedIn">
+            <svg viewBox="0 0 24 24" fill="currentColor"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </a>
+        <a href="https://www.youtube.com/@the.studio-K" target="_blank" title="YouTube">
+            <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/youtube-icon.png" alt="YouTube" style="width: 20px; height: 20px; filter: invert(1); opacity: 0.9;">
+        </a>
+    </div>
+
+    <div class="vertical-label">thestudio-K</div>
+
+    <!-- HOME SECTION -->
+    <section id="home">
+        <!-- Video Background -->
+        <div class="video-background">
+            <video autoplay muted loop playsinline>
+                <source src="https://pub-146d0513c36647718b47563d05398864.r2.dev/videos/Showreel_thestudio-K.mp4" type="video/mp4">
+            </video>
+        </div>
+        <div class="hero-content">
+            <div class="hero-logo">
+                <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/logo.png" alt="thestudio-K">
+            </div>
+            <div class="hero-description">Architecture & Interior Design Studio 
+                <br>
+                <br>Photorealistic Renders
+                <br>
+                <br>Cinematic Animations
+                <br>
+                <br>VR Experiences
+            </div>
+        </div>
+    </section>
+
+    <!-- PROJECTS SECTION -->
+    <section id="projects">
+        <!-- Category Selection -->
+        <div class="category-selection" id="categorySelection">
+            <div class="category-title">Select Category</div>
+            <div class="category-buttons">
+                <div class="category-btn" onclick="selectCategory('interior')">
+                    <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-01.jpg" alt="Interior">
+                    <div class="category-btn-label">
+                        <h3>Interior</h3>
+                    </div>
+                </div>
+                <div class="category-btn" onclick="selectCategory('exterior')">
+                    <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-24.jpg" alt="Exterior">
+                    <div class="category-btn-label">
+                        <h3>Exterior</h3>
+                    </div>
+                </div>
+                <div class="category-btn" onclick="selectCategory('animation')">
+                    <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-01.jpg" alt="Animation">
+                    <div class="category-btn-label">
+                        <h3>Animation</h3>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Project Viewer -->
+        <div class="project-viewer" id="projectViewer">
+            <div class="back-button" onclick="backToCategories()">
+                <span>&#8249;</span> Back
+            </div>
+            <div class="project-counter">
+                <span id="current">01</span> / <span id="total">23</span>
+            </div>
+            <div class="current-category" id="currentCategory">Interior</div>
+
+            <div class="project-container">
+                <div class="project-slider">
+                    <div class="project-preview">
+                        <img id="prevImage" src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-23.jpg" alt="Previous">
+                    </div>
+                    <div class="project-main" onclick="handleMainClick()">
+                        <img id="mainImage" src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-01.jpg" alt="Project">
+                    </div>
+                    <div class="project-preview">
+                        <img id="nextImage" src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-02.jpg" alt="Next">
+                    </div>
+                </div>
+
+                <div class="project-info">
+                    <h2 class="project-title" id="projectTitle">PROJECT 01</h2>
+                    <p class="project-description" id="projectDescription">
+                        Architecture and interior design project showcasing modern aesthetic and functional excellence.
+                    </p>
+                    <a href="#" class="view-button" onclick="openLightbox(); return false;">VIEW PROJECT</a>
+                </div>
+
+                <div class="nav-arrows">
+                    <div class="nav-arrow" onclick="prevProject()">&#8249;</div>
+                    <div class="nav-arrow" onclick="nextProject()">&#8250;</div>
+                </div>
+            </div>
+
+            <!-- Project Gallery Grid -->
+            <div class="project-gallery" id="projectGallery">
+                <div class="gallery-title">All Projects</div>
+                <div class="gallery-grid" id="galleryGrid">
+                    <!-- Gallery items will be populated by JavaScript -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- LIGHTBOX -->
+    <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+        <div class="lightbox-content" onclick="event.stopPropagation()">
+            <span class="lightbox-close" onclick="closeLightbox()">&times;</span>
+            <div class="lightbox-nav lightbox-prev" onclick="prevProjectLightbox()">&lsaquo;</div>
+            <img id="lightboxImage" src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-01.jpg" alt="Project Full View">
+            <div class="lightbox-nav lightbox-next" onclick="nextProjectLightbox()">&rsaquo;</div>
+        </div>
+    </div>
+
+    <!-- CONTACT SECTION -->
+    <section id="contact">
+        <div class="contact-container">
+            <div class="contact-info">
+                <h1 class="contact-title">CONTACT</h1>
+                <p class="contact-description">
+                    Get in touch with us for your architecture and interior design projects. We are available in Abu Dhabi and Cairo to bring your vision to life.
+                </p>
+
+                <div class="info-section">
+                    <div class="info-label">Address</div>
+                    <div class="info-value">
+                        Abu Dhabi - United Arab Emirates<br>
+                        Cairo - Egypt
+                    </div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-label">Phone</div>
+                    <div class="info-value">+971 58 199 0716</div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-label">Whatsapp</div>
+                    <div class="info-value">+20 010 9642 8252</div>
+                </div>
+
+                <div class="info-section">
+                    <div class="info-label">E-mail</div>
+                    <div class="info-value">Info@thestudio-k.net</div>
+                </div>
+            </div>
+
+            <div class="contact-form-wrapper">
+                <h2 class="form-title">CONTACT FORM</h2>
+                <form onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Your name</label>
+                        <input type="text" id="name" name="name" placeholder="Your name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="phone">Your phone</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Your phone" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Your e-mail</label>
+                        <input type="email" id="email" name="email" placeholder="Your e-mail" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" placeholder="Message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="submit-button">SEND MESSAGE →</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <script>        const R2_BASE = "https://pub-146d0513c36647718b47563d05398864.r2.dev";
+
+        // Interior Projects (1-23)
+        const interiorProjects = [
+            { title: "INTERIOR 01", description: "Modern residential interior design combining functionality with aesthetic excellence and contemporary style.", image: R2_BASE + "/images/project-01.jpg" },
+            { title: "INTERIOR 02", description: "Luxury interior space featuring custom furniture, refined finishes, and sophisticated color palette.", image: R2_BASE + "/images/project-02.jpg" },
+            { title: "INTERIOR 03", description: "Minimalist interior design approach focusing on space, light, and essential elements.", image: R2_BASE + "/images/project-03.jpg" },
+            { title: "INTERIOR 04", description: "Modern interior featuring custom elements and sophisticated palette.", image: R2_BASE + "/images/project-04.jpg" },
+            { title: "INTERIOR 05", description: "Interior space showcasing functional design and aesthetic refinement.", image: R2_BASE + "/images/project-05.jpg" },
+            { title: "INTERIOR 06", description: "Residential interior combining comfort with contemporary aesthetics.", image: R2_BASE + "/images/project-06.jpg" },
+            { title: "INTERIOR 07", description: "Modern space design featuring innovative spatial solutions.", image: R2_BASE + "/images/project-07.jpg" },
+            { title: "INTERIOR 08", description: "Interior design creating memorable spatial experiences.", image: R2_BASE + "/images/project-08.jpg" },
+            { title: "INTERIOR 09", description: "Contemporary interior with focus on material quality and craftsmanship.", image: R2_BASE + "/images/project-09.jpg" },
+            { title: "INTERIOR 10", description: "Interior space featuring bold design choices and creative solutions.", image: R2_BASE + "/images/project-10.jpg" },
+            { title: "INTERIOR 11", description: "Contemporary interior showcasing elegant simplicity.", image: R2_BASE + "/images/project-11.jpg" },
+            { title: "INTERIOR 12", description: "Interior design emphasizing texture, color, and spatial flow.", image: R2_BASE + "/images/project-12.jpg" },
+            { title: "INTERIOR 13", description: "Modern interior with attention to lighting and atmosphere.", image: R2_BASE + "/images/project-13.jpg" },
+            { title: "INTERIOR 14", description: "Interior space featuring refined details and quality finishes.", image: R2_BASE + "/images/project-14.jpg" },
+            { title: "INTERIOR 15", description: "Interior design creating cohesive and inviting spaces.", image: R2_BASE + "/images/project-15.jpg" },
+            { title: "INTERIOR 16", description: "Contemporary interior showcasing sophisticated design approach.", image: R2_BASE + "/images/project-16.jpg" },
+            { title: "INTERIOR 17", description: "Interior space featuring carefully curated design elements.", image: R2_BASE + "/images/project-17.jpg" },
+            { title: "INTERIOR 18", description: "Interior design emphasizing quality materials and craftsmanship.", image: R2_BASE + "/images/project-18.jpg" },
+            { title: "INTERIOR 19", description: "Modern living space with attention to detail and comfort.", image: R2_BASE + "/images/project-19.jpg" },
+            { title: "INTERIOR 20", description: "Contemporary interior featuring open floor plan and natural light.", image: R2_BASE + "/images/project-20.jpg" },
+            { title: "INTERIOR 21", description: "Luxury interior with bespoke furniture and premium finishes.", image: R2_BASE + "/images/project-21.jpg" },
+            { title: "INTERIOR 22", description: "Minimalist interior emphasizing clean lines and functionality.", image: R2_BASE + "/images/project-22.jpg" },
+            { title: "INTERIOR 23", description: "Modern interior design showcasing spatial excellence.", image: R2_BASE + "/images/project-23.jpg" }
+        ];
+
+        // Exterior Projects (24-46)
+        const exteriorProjects = [
+            { title: "EXTERIOR 01", description: "Contemporary architectural design emphasizing sustainable and innovative solutions.", image: R2_BASE + "/images/project-24.jpg" },
+            { title: "EXTERIOR 02", description: "Modern residential architecture blending indoor and outdoor living spaces.", image: R2_BASE + "/images/project-25.jpg" },
+            { title: "EXTERIOR 03", description: "Architectural visualization capturing the essence of contemporary design.", image: R2_BASE + "/images/project-26.jpg" },
+            { title: "EXTERIOR 04", description: "Commercial architecture with focus on brand identity and user experience.", image: R2_BASE + "/images/project-27.jpg" },
+            { title: "EXTERIOR 05", description: "Mixed-use development combining residential and commercial functions.", image: R2_BASE + "/images/project-28.jpg" },
+            { title: "EXTERIOR 06", description: "Residential design emphasizing luxury, comfort, and environmental harmony.", image: R2_BASE + "/images/project-29.jpg" },
+            { title: "EXTERIOR 07", description: "Modern architectural concept with innovative structural design.", image: R2_BASE + "/images/project-30.jpg" },
+            { title: "EXTERIOR 08", description: "Commercial space design focusing on functionality and aesthetics.", image: R2_BASE + "/images/project-31.jpg" },
+            { title: "EXTERIOR 09", description: "Architectural project showcasing environmental integration.", image: R2_BASE + "/images/project-32.jpg" },
+            { title: "EXTERIOR 10", description: "Contemporary design solution balancing form and function.", image: R2_BASE + "/images/project-33.jpg" },
+            { title: "EXTERIOR 11", description: "Residential architecture emphasizing comfort and modern style.", image: R2_BASE + "/images/project-34.jpg" },
+            { title: "EXTERIOR 12", description: "Modern architectural design with clean lines and proportions.", image: R2_BASE + "/images/project-35.jpg" },
+            { title: "EXTERIOR 13", description: "Architectural project emphasizing innovative design thinking.", image: R2_BASE + "/images/project-36.jpg" },
+            { title: "EXTERIOR 14", description: "Contemporary design balancing aesthetics and functionality.", image: R2_BASE + "/images/project-37.jpg" },
+            { title: "EXTERIOR 15", description: "Architectural project showcasing modern design excellence.", image: R2_BASE + "/images/project-38.jpg" },
+            { title: "EXTERIOR 16", description: "Urban development visualization presenting architectural context.", image: R2_BASE + "/images/project-39.jpg" },
+            { title: "EXTERIOR 17", description: "Night-time architectural visualization showcasing lighting design.", image: R2_BASE + "/images/project-40.jpg" },
+            { title: "EXTERIOR 18", description: "Cultural institution design emphasizing public space.", image: R2_BASE + "/images/project-41.jpg" },
+            { title: "EXTERIOR 19", description: "Aerial perspective visualization showing site context.", image: R2_BASE + "/images/project-42.jpg" },
+            { title: "EXTERIOR 20", description: "Modern villa design with contemporary architectural elements.", image: R2_BASE + "/images/project-43.jpg" },
+            { title: "EXTERIOR 21", description: "Sustainable architecture integrating with natural surroundings.", image: R2_BASE + "/images/project-44.jpg" },
+            { title: "EXTERIOR 22", description: "Commercial building design with striking facade treatment.", image: R2_BASE + "/images/project-45.jpg" },
+            { title: "EXTERIOR 23", description: "Residential complex showcasing modern architectural vision.", image: R2_BASE + "/images/project-46.jpg" }
+        ];
+
+        // Animation Projects (Videos) - Add your local video files here
+        // Format: { title: "TITLE", description: "Description", video: R2_BASE + "/videos/filename.mp4", thumbnail: R2_BASE + "/images/thumbnail.jpg" }
+        const animationProjects = [
+            { title: "SHOWREEL", description: "thestudio-K Showreel - Architecture and interior design visualization.", video: R2_BASE + "/videos/Showreel_thestudio-K.mp4", thumbnail: R2_BASE + "/images/animation-01.jpg" },
+            { title: "CITY OVAL", description: "City Oval - Modern architectural visualization project.", video: R2_BASE + "/videos/Project01-City_Oval.mp4", thumbnail: R2_BASE + "/images/animation-02.jpg" },
+            { title: "THE HOUSE", description: "The House - Residential architecture and interior design animation.", video: R2_BASE + "/videos/Project02-The House.mp4", thumbnail: R2_BASE + "/images/animation-03.jpg" }
+        ];
+
+        let currentCategory = null;
+        let isVideoCategory = false;
+        let currentProjects = [];
+        let currentIndex = 0;
+
+        function selectCategory(category) {
+            currentCategory = category;
+            currentIndex = 0;
+            isVideoCategory = (category === 'animation');
+
+            if (category === 'interior') {
+                currentProjects = interiorProjects;
+            } else if (category === 'exterior') {
+                currentProjects = exteriorProjects;
+            } else if (category === 'animation') {
+                currentProjects = animationProjects;
+            }
+
+            document.getElementById('total').textContent = currentProjects.length;
+            document.getElementById('categorySelection').classList.add('hidden');
+            document.getElementById('projectViewer').classList.add('active');
+
+            // Lock scroll
+            document.body.style.overflow = 'hidden';
+            document.documentElement.style.overflow = 'hidden';
+
+            // Show category nav and update active state
+            document.getElementById('categoryNav').classList.add('visible');
+            document.getElementById('navInterior').classList.toggle('active', category === 'interior');
+            document.getElementById('navExterior').classList.toggle('active', category === 'exterior');
+            document.getElementById('navAnimation').classList.toggle('active', category === 'animation');
+
+            // Toggle video mode
+            const mainContainer = document.getElementById('mainImage').parentElement;
+            if (isVideoCategory) {
+                mainContainer.classList.add('video-mode');
+            } else {
+                mainContainer.classList.remove('video-mode');
+            }
+
+            updateProject();
+            populateGallery();
+        }
+
+        function populateGallery() {
+            const galleryGrid = document.getElementById('galleryGrid');
+            galleryGrid.innerHTML = '';
+
+            currentProjects.forEach((project, index) => {
+                const item = document.createElement('div');
+                item.className = 'gallery-item' + (isVideoCategory ? ' video-item' : '');
+                item.onclick = () => openGalleryItem(index);
+
+                // Use thumbnail for videos, or regular image
+                const img = document.createElement('img');
+                if (isVideoCategory && project.thumbnail) {
+                    img.src = project.thumbnail;
+                } else if (project.image) {
+                    img.src = project.image;
+                }
+                img.alt = project.title;
+                item.appendChild(img);
+
+                const label = document.createElement('div');
+                label.className = 'gallery-item-label';
+                label.textContent = project.title;
+                item.appendChild(label);
+
+                galleryGrid.appendChild(item);
+            });
+        }
+
+        function openGalleryItem(index) {
+            currentIndex = index;
+            updateProject();
+            if (!isVideoCategory) {
+                openLightbox();
+            } else {
+                // For videos, scroll to top to show the video player
+                document.getElementById('projectViewer').scrollTop = 0;
+            }
+        }
+
+        function backToCategories() {
+            currentCategory = null;
+            currentProjects = [];
+            currentIndex = 0;
+            isVideoCategory = false;
+
+            document.getElementById('categorySelection').classList.remove('hidden');
+            document.getElementById('projectViewer').classList.remove('active');
+
+            // Unlock scroll
+            document.body.style.overflow = 'auto';
+            document.documentElement.style.overflow = 'auto';
+
+            // Hide category nav
+            document.getElementById('categoryNav').classList.remove('visible');
+            document.getElementById('navInterior').classList.remove('active');
+            document.getElementById('navExterior').classList.remove('active');
+            document.getElementById('navAnimation').classList.remove('active');
+
+            // Reset video mode
+            document.getElementById('mainImage').parentElement.classList.remove('video-mode');
+        }
+
+        function updateProject() {
+            if (currentProjects.length === 0) return;
+
+            const project = currentProjects[currentIndex];
+            const prevIndex = (currentIndex - 1 + currentProjects.length) % currentProjects.length;
+            const nextIndex = (currentIndex + 1) % currentProjects.length;
+
+            document.getElementById('projectTitle').textContent = project.title;
+            document.getElementById('projectDescription').textContent = project.description;
+            document.getElementById('current').textContent = String(currentIndex + 1).padStart(2, '0');
+
+            const mainContainer = document.querySelector('.project-main');
+            const mainImage = document.getElementById('mainImage');
+            const prevImageEl = document.getElementById('prevImage');
+            const nextImageEl = document.getElementById('nextImage');
+            const previewContainers = document.querySelectorAll('.project-preview');
+
+            if (isVideoCategory) {
+                // Video mode - show local video
+                mainImage.style.display = 'none';
+
+                // Remove iframe if exists
+                let iframe = mainContainer.querySelector('iframe');
+                if (iframe) {
+                    iframe.remove();
+                }
+
+                // Create or get video element
+                let videoEl = mainContainer.querySelector('video');
+                if (!videoEl) {
+                    videoEl = document.createElement('video');
+                    videoEl.controls = true;
+                    videoEl.style.width = '100%';
+                    videoEl.style.height = '100%';
+                    videoEl.style.objectFit = 'contain';
+                    videoEl.style.borderRadius = '4px';
+                    videoEl.style.cursor = 'pointer';
+                    videoEl.onclick = function(e) {
+                        if (e.target === videoEl) {
+                            if (videoEl.paused) {
+                                videoEl.play();
+                            } else {
+                                videoEl.pause();
+                            }
+                        }
+                    };
+                    mainContainer.appendChild(videoEl);
+                }
+                videoEl.src = project.video;
+                videoEl.style.display = 'block';
+
+                // Hide preview images for videos
+                previewContainers.forEach(el => el.style.opacity = '0');
+
+                // Hide lightbox button for videos
+                document.querySelector('.view-button').style.display = 'none';
+            } else {
+                // Image mode
+                let iframe = mainContainer.querySelector('iframe');
+                if (iframe) {
+                    iframe.remove();
+                }
+                let videoEl = mainContainer.querySelector('video');
+                if (videoEl) {
+                    videoEl.pause();
+                    videoEl.style.display = 'none';
+                }
+                mainImage.style.display = 'block';
+                mainImage.src = project.image;
+                document.getElementById('lightboxImage').src = project.image;
+
+                // Show preview images
+                previewContainers.forEach(el => el.style.opacity = '1');
+                prevImageEl.src = currentProjects[prevIndex].image;
+                nextImageEl.src = currentProjects[nextIndex].image;
+
+                // Show lightbox button
+                document.querySelector('.view-button').style.display = 'inline-block';
+            }
+        }
+
+        function nextProject() {
+            if (currentProjects.length === 0) return;
+            currentIndex = (currentIndex + 1) % currentProjects.length;
+            updateProject();
+        }
+
+        function prevProject() {
+            if (currentProjects.length === 0) return;
+            currentIndex = (currentIndex - 1 + currentProjects.length) % currentProjects.length;
+            updateProject();
+        }
+
+        function handleMainClick(event) {
+            if (isVideoCategory) {
+                // For videos, play/pause
+                const videoEl = document.querySelector('.project-main video');
+                if (videoEl) {
+                    if (videoEl.paused) {
+                        videoEl.play();
+                    } else {
+                        videoEl.pause();
+                    }
+                }
+            } else {
+                // For images, open lightbox
+                openLightbox();
+            }
+        }
+
+        function openLightbox() {
+            document.getElementById('lightbox').classList.add('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function closeLightbox() {
+            document.getElementById('lightbox').classList.remove('active');
+            document.body.style.overflow = 'hidden';
+        }
+
+        function prevProjectLightbox() {
+            prevProject();
+        }
+
+        function nextProjectLightbox() {
+            nextProject();
+        }
+
+        function handleSubmit(e) {
+            e.preventDefault();
+            alert('Thank you for your message! We will get back to you soon.');
+            e.target.reset();
+        }
+
+        // Active navigation highlighting
+        const sections = document.querySelectorAll('section');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        window.addEventListener('scroll', () => {
+            let current = '';
+            sections.forEach(section => {
+                const sectionTop = section.offsetTop;
+                const sectionHeight = section.clientHeight;
+                if (scrollY >= sectionTop - 200) {
+                    current = section.getAttribute('id');
+                }
+            });
+
+            navLinks.forEach(link => {
+                link.classList.remove('active');
+                if (link.getAttribute('href') === '#' + current) {
+                    link.classList.add('active');
+                }
+            });
+        });
+
+        // Close lightbox with Escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') {
+                closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
