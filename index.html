@@ -359,29 +359,33 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            max-width: 1000px;
+            max-width: none;
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
         }
 
         .category-title {
-            font-size: 14px;
-            letter-spacing: 4px;
-            text-transform: uppercase;
-            color: #666;
-            margin-bottom: 60px;
+            display: none;
         }
 
         .category-buttons {
-            display: flex;
-            gap: 60px;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 0;
+            width: 100vw;
+            height: calc(100vh - 100px);
         }
 
         .category-btn {
             position: relative;
-            width: 350px;
-            height: 450px;
+            width: 100%;
+            height: 100%;
             background: #0f0f0f;
-            border: 1px solid #333;
-            border-radius: 4px;
+            border: none;
+            border-radius: 0;
             overflow: hidden;
             cursor: pointer;
             transition: all 0.4s;
@@ -389,7 +393,7 @@
 
         .category-btn:hover {
             border-color: #555;
-            transform: scale(1.02);
+            transform: scale(1.00);
         }
 
         .category-btn img {
@@ -947,6 +951,7 @@
     <div class="category-nav" id="categoryNav">
         <div class="category-nav-item" id="navInterior" onclick="selectCategory('interior')">Interior</div>
         <div class="category-nav-item" id="navExterior" onclick="selectCategory('exterior')">Exterior</div>
+        <div class="category-nav-item" id="navExhibition" onclick="selectCategory('exhibition')">Exhibition</div>
         <div class="category-nav-item" id="navAnimation" onclick="selectCategory('animation')">Animation</div>
     </div>
 
@@ -1015,8 +1020,14 @@
                         <h3>Exterior</h3>
                     </div>
                 </div>
+                <div class="category-btn" onclick="selectCategory('exhibition')">
+                    <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/exhibition-01.jpg" alt="Exhibition">
+                    <div class="category-btn-label">
+                        <h3>Exhibition</h3>
+                    </div>
+                </div>
                 <div class="category-btn" onclick="selectCategory('animation')">
-                    <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/project-01.jpg" alt="Animation">
+                    <img src="https://pub-146d0513c36647718b47563d05398864.r2.dev/images/animation-01.JPG" alt="Animation">
                     <div class="category-btn-label">
                         <h3>Animation</h3>
                     </div>
@@ -1110,7 +1121,7 @@
 
                 <div class="info-section">
                     <div class="info-label">E-mail</div>
-                    <div class="info-value">Info@thestudio-k.net</div>
+                    <div class="info-value">Info@thestudiok.net</div>
                 </div>
             </div>
 
@@ -1202,9 +1213,23 @@
         // Animation Projects (Videos) - Add your local video files here
         // Format: { title: "TITLE", description: "Description", video: R2_BASE + "/videos/filename.mp4", thumbnail: R2_BASE + "/images/thumbnail.jpg" }
         const animationProjects = [
-            { title: "SHOWREEL", description: "thestudio-K Showreel - Architecture and interior design visualization.", video: R2_BASE + "/videos/Showreel_thestudio-K.mp4", thumbnail: R2_BASE + "/images/animation-01.JPG" },
-            { title: "CITY OVAL", description: "City Oval - Modern architectural visualization project.", video: R2_BASE + "/videos/Project01-City_Oval.mp4", thumbnail: R2_BASE + "/images/animation-02.JPG" },
-            { title: "THE HOUSE", description: "The House - Residential architecture and interior design animation.", video: R2_BASE + "/videos/Project02-The House.mp4", thumbnail: R2_BASE + "/images/animation-03.JPG" }
+            { title: "SHOWREEL", description: "thestudio-K Showreel - Architecture and interior design visualization.", video: R2_BASE + "/videos/Showreel_thestudio-K.mp4", thumbnail: R2_BASE + "/images/animation-01.jpg" },
+            { title: "CITY OVAL", description: "City Oval - Modern architectural visualization project.", video: R2_BASE + "/videos/Project01-City_Oval.mp4", thumbnail: R2_BASE + "/images/animation-02.jpg" },
+            { title: "THE HOUSE", description: "The House - Residential architecture and interior design animation.", video: R2_BASE + "/videos/Project02-The House.mp4", thumbnail: R2_BASE + "/images/animation-03.jpg" }
+        ];
+
+        // Exhibition Projects (10 projects)
+        const exhibitionProjects = [
+            { title: "EXHIBITION 01", description: "Exhibition design showcasing innovative display solutions.", image: R2_BASE + "/images/exhibition-01.jpg" },
+            { title: "EXHIBITION 02", description: "Modern exhibition space with interactive elements.", image: R2_BASE + "/images/exhibition-02.jpg" },
+            { title: "EXHIBITION 03", description: "Trade show booth design with brand integration.", image: R2_BASE + "/images/exhibition-03.jpg" },
+            { title: "EXHIBITION 04", description: "Museum exhibition featuring immersive experiences.", image: R2_BASE + "/images/exhibition-04.jpg" },
+            { title: "EXHIBITION 05", description: "Corporate exhibition stand with premium finishes.", image: R2_BASE + "/images/exhibition-05.jpg" },
+            { title: "EXHIBITION 06", description: "Art gallery exhibition design emphasizing lighting.", image: R2_BASE + "/images/exhibition-06.jpg" },
+            { title: "EXHIBITION 07", description: "Product showcase exhibition with dynamic displays.", image: R2_BASE + "/images/exhibition-07.jpg" },
+            { title: "EXHIBITION 08", description: "Cultural exhibition celebrating heritage and innovation.", image: R2_BASE + "/images/exhibition-08.jpg" },
+            { title: "EXHIBITION 09", description: "Interactive exhibition space with multimedia integration.", image: R2_BASE + "/images/exhibition-09.jpg" },
+            { title: "EXHIBITION 10", description: "Contemporary exhibition design with architectural elements.", image: R2_BASE + "/images/exhibition-10.jpg" }
         ];
 
         let currentCategory = null;
@@ -1221,6 +1246,8 @@
                 currentProjects = interiorProjects;
             } else if (category === 'exterior') {
                 currentProjects = exteriorProjects;
+            } else if (category === 'exhibition') {
+                currentProjects = exhibitionProjects;
             } else if (category === 'animation') {
                 currentProjects = animationProjects;
             }
@@ -1237,6 +1264,7 @@
             document.getElementById('categoryNav').classList.add('visible');
             document.getElementById('navInterior').classList.toggle('active', category === 'interior');
             document.getElementById('navExterior').classList.toggle('active', category === 'exterior');
+            document.getElementById('navExhibition').classList.toggle('active', category === 'exhibition');
             document.getElementById('navAnimation').classList.toggle('active', category === 'animation');
 
             // Toggle video mode
@@ -1307,6 +1335,7 @@
             document.getElementById('categoryNav').classList.remove('visible');
             document.getElementById('navInterior').classList.remove('active');
             document.getElementById('navExterior').classList.remove('active');
+            document.getElementById('navExhibition').classList.remove('active');
             document.getElementById('navAnimation').classList.remove('active');
 
             // Reset video mode
