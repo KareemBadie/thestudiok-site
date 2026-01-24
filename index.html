@@ -943,6 +943,116 @@
                 top: 15px;
                 right: 20px;
             }
+
+            /* Mobile: Category buttons - single column */
+            .category-buttons {
+                grid-template-columns: 1fr;
+                height: auto;
+            }
+
+            .category-btn {
+                height: 50vh;
+            }
+
+            .category-btn-label h3 {
+                font-size: 28px;
+                letter-spacing: 4px;
+            }
+
+            /* Mobile: Hero description */
+            .hero-description {
+                font-size: 10px;
+                letter-spacing: 2px;
+                line-height: 1.8;
+            }
+
+            .hero-logo {
+                width: 200px;
+                height: 200px;
+                margin-bottom: 30px;
+            }
+
+            /* Mobile: Contact section */
+            .contact-title {
+                font-size: 28px;
+            }
+
+            .contact-description {
+                font-size: 12px;
+            }
+
+            .info-label {
+                font-size: 10px;
+            }
+
+            .info-value {
+                font-size: 13px;
+            }
+
+            .contact-container {
+                padding: 20px;
+            }
+
+            .contact-info {
+                padding-left: 0;
+            }
+
+            /* Mobile: Category nav */
+            .category-nav {
+                gap: 15px;
+                padding: 10px 15px;
+                top: 60px !important;
+            }
+
+            .category-nav-item {
+                font-size: 14px;
+                letter-spacing: 2px;
+            }
+
+            /* Mobile: Social icons */
+            .social-icons {
+                left: 15px;
+            }
+
+            /* Mobile: Gallery grid */
+            .gallery-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
+            }
+
+            .project-gallery {
+                padding: 0 15px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-logo {
+                width: 150px;
+                height: 150px;
+            }
+
+            .hero-description {
+                font-size: 9px;
+                letter-spacing: 1px;
+            }
+
+            .category-nav-item {
+                font-size: 11px;
+                letter-spacing: 1px;
+            }
+
+            .category-nav {
+                gap: 8px;
+                padding: 8px 10px;
+            }
+
+            .contact-title {
+                font-size: 24px;
+            }
+
+            .gallery-grid {
+                grid-template-columns: 1fr;
+            }
         }
     </style>
 </head>
