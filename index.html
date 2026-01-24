@@ -947,17 +947,19 @@
 
             /* Mobile: Category buttons - 2x2 grid */
             .category-buttons {
-                grid-template-columns: repeat(2, 1fr);
-                gap: 10px;
+            /* Mobile: Category buttons - single column */
+            .category-buttons {
+                grid-template-columns: 1fr;
+                gap: 15px;
             }
 
             .category-btn {
-                height: 250px;
+                height: 200px;
             }
 
             .category-btn-label h3 {
-                font-size: 18px;
-                letter-spacing: 3px;
+                font-size: 24px;
+                letter-spacing: 4px;
             }
 
             .category-title {
