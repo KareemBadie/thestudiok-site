@@ -359,33 +359,34 @@
             align-items: center;
             justify-content: center;
             width: 100%;
-            max-width: none;
-            position: absolute;
-            top: 0;
-            left: 0;
-            right: 0;
-            bottom: 0;
+            max-width: 100%;
+            padding: 20px;
         }
 
         .category-title {
-            display: none;
+            font-size: 12px;
+            letter-spacing: 4px;
+            text-transform: uppercase;
+            color: #666;
+            margin-bottom: 40px;
         }
 
         .category-buttons {
             display: grid;
-            grid-template-columns: repeat(2, 1fr);
-            gap: 0;
-            width: 100vw;
-            height: calc(100vh - 100px);
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+            width: 100%;
+            max-width: 1200px;
+            height: auto;
         }
 
         .category-btn {
             position: relative;
             width: 100%;
-            height: 100%;
+            height: 450px;
             background: #0f0f0f;
-            border: none;
-            border-radius: 0;
+            border: 1px solid #333;
+            border-radius: 4px;
             overflow: hidden;
             cursor: pointer;
             transition: all 0.4s;
@@ -393,7 +394,7 @@
 
         .category-btn:hover {
             border-color: #555;
-            transform: scale(1.00);
+            transform: scale(1.02);
         }
 
         .category-btn img {
@@ -944,19 +945,24 @@
                 right: 20px;
             }
 
-            /* Mobile: Category buttons - single column */
+            /* Mobile: Category buttons - 2x2 grid */
             .category-buttons {
-                grid-template-columns: 1fr;
-                height: auto;
+                grid-template-columns: repeat(2, 1fr);
+                gap: 10px;
             }
 
             .category-btn {
-                height: 50vh;
+                height: 250px;
             }
 
             .category-btn-label h3 {
-                font-size: 28px;
-                letter-spacing: 4px;
+                font-size: 18px;
+                letter-spacing: 3px;
+            }
+
+            .category-title {
+                font-size: 10px;
+                margin-bottom: 20px;
             }
 
             /* Mobile: Hero description */
